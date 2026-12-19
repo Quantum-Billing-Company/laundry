@@ -1,14 +1,23 @@
 # Store and website screenshots: an Android emulator runs
 # integration_test/store_screens_test.dart in English and Arabic and the
-# PNGs are uploaded as the "screenshots" artifact. Run it by hand.
+# PNGs are uploaded as the "screenshots" artifact. Run it by hand. With
+# "commit" on, the pictures also go into docs/screenshots and store/play
+# (see tool/screenshots_to_docs.py) in a commit on the branch.
 name: Screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      commit:
+        description: Commit the pictures to docs/ and store/play
+        type: boolean
+        default: true
 
 jobs:
   screenshots:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 60
     steps:
       - name: Free disk space for the emulator
@@ -54,3 +63,15 @@ jobs:
           path: |
             screenshots/
             drive-*.log
+      - name: Commit the pictures to the website and the store listing
+        if: inputs.commit
+        run: |
+          ls screenshots
+          pip install --quiet pillow
+          python3 tool/screenshots_to_docs.py screenshots
+          git config user.name codejq
+          git config user.email codejq@users.noreply.github.com
+          git add docs/screenshots docs/index.html store/play
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Website and store screenshots [skip ci]'
+          git push
