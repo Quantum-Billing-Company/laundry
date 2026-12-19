@@ -1,0 +1,52 @@
+Quantum Laundry is a free point of sale for laundries and dry cleaners. It works fully offline: orders, customers and the price list stay in a database on your phone, tablet or PC, and one shop PC can serve all your devices on the shop's Wi-Fi. Arabic and English, for the screens and for every printout.
+
+ORDERS
+• A ticket number and barcode for every order
+• Received, washing, ready, out for delivery and delivered, with late and express orders first
+• Ready time from your usual hours; express orders get a surcharge and a shorter time
+• Racks for ready orders; scan the ticket at the counter to find an order
+• Take what is still due and hand it over in one step
+
+PRICE LIST
+• A price per garment for wash and iron, dry cleaning, ironing only and washing only
+• Men's, women's, kids' and household items, washing by the kilo and extras
+• A sample price list to start with, in Arabic or English
+
+PRINTING
+• 80 mm or 58 mm thermal receipts with the logo and the ticket's barcode
+• A tag for every piece, on a roll or on labels
+• A4 tax invoices and customer statements
+• Direct printing to a network receipt printer, with the cash drawer
+
+PICKUP AND DELIVERY
+• Book pickups and deliveries by driver and time
+• Open the address on the map and take the order from the pickup
+• Delivery charge on the order
+
+CUSTOMERS
+• Find a customer by phone; keep preferences, address and a discount
+• Prepaid credit with bonus top-ups, and pay orders from it
+• WhatsApp messages when an order is received or ready
+
+SEVERAL DEVICES
+• Turn on the shop server on the Windows PC
+• Tills, tablets and drivers' phones connect by scanning a code
+• Every device sees the same orders, customers and price list
+
+STAFF
+• Managers, cashiers, washers, pressers and drivers, with hours, salary and commission
+• With one person, nothing asks for staff
+
+SAUDI ARABIA (ZATCA)
+• Tax invoices with the QR code
+• Phase 2 (Fatoora): sign and report each invoice, and a credit note when one is voided
+
+REPORTS
+• Orders, services, garments, deliveries, staff, customers, sales, tax, expenses, purchases, balances and supplies, with PDF export
+
+ALSO
+• Supplies with stock, purchases from suppliers and expenses
+• Backup and restore of the whole database to one file
+• No account, no ads, no tracking
+
+Need branches, accounting or more users? See Quantum Billing, from the same team.

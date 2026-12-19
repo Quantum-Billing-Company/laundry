@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Laundry: free laundry and dry cleaning POS that works offline, in Arabic and English</title>
+<meta name="description" content="Quantum Laundry is free point of sale and management software for laundries and dry cleaners on Android and Windows: orders by ticket from received to delivered, price list per service, express, racks, garment tags, thermal receipts, pickup and delivery, prepaid credit, a shop server for several devices, ZATCA e-invoicing and reports, in Arabic and English.">
+<meta property="og:title" content="Quantum Laundry: free offline laundry POS">
+<meta property="og:description" content="Orders, tickets, garment tags, thermal receipts, pickup and delivery on Android and Windows, with no internet needed. Arabic and English, ZATCA ready.">
+<meta property="og:image" content="https://quantum-billing-company.github.io/laundry/icon.png">
+<meta name="theme-color" content="#0077B6">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #0077B6; --blue2: #00B4D8; --deep: #023E8A; --ink: #14202e; --muted: #5d6b80; --bg: #f0f7fb; --line: #e1e7f0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar: stays on top while scrolling */
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(2,62,138,.94); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 70px, transparent 71px), radial-gradient(circle at 88% 12%, rgba(255,255,255,.12) 0 40px, transparent 41px), radial-gradient(circle at 70% 88%, rgba(255,255,255,.1) 0 90px, transparent 91px), linear-gradient(160deg, var(--deep), var(--blue) 50%, var(--blue2)); color: #fff; padding: 56px 0 78px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.line { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: block; width: 42px; height: 42px; border-radius: 50%; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure, .phones figure { margin: 0; }
+  .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .prints { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  code { direction: ltr; unicode-bidi: isolate; background: #e3f4fb; padding: 1px 6px; border-radius: 6px; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(0,119,182,.14); }
+  .dl b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #03045E, var(--deep) 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #caf0f8; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #ade8f4; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: #F2B544; color: #1b2430; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
+  footer { background: #03263f; color: #b8c4d6; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  /* Image viewer */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,22,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; } .gallery { grid-template-columns: 1fr; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="brand">Quantum Laundry</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+      <a href="#quantum-billing" data-t="nav_qb">Quantum Billing</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Free · Android and Windows · Arabic and English</span>
+      <h1 data-t="h1">Run your laundry from the counter to the door, even offline</h1>
+      <p class="lead" data-t="lead">Take orders by ticket, price each garment by service, print the receipt and garment tags, follow every order from received to delivered, and send drivers for pickups and deliveries. One shop PC can serve the tills, tablets and drivers' phones on the shop's Wi-Fi.</p>
+      <div class="btns">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.quantumbilling.laundry" data-t="btn_play">Get it on Google Play</a>
+        <a class="btn ghost" href="https://github.com/Quantum-Billing-Company/laundry/releases/latest/download/quantum-laundry-setup.exe" data-t="btn_win">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/Quantum-Billing-Company/laundry" data-t="btn_src">Source code</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">Works with no internet</li>
+        <li data-t="fact2">Thermal receipts and tags</li>
+        <li data-t="fact3">ZATCA Phase 1 and 2</li>
+      </ul>
+    </div>
+    <div id="hero-shot" class="phones" style="max-width:300px;margin:0 auto"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">Everything a laundry or dry cleaner needs, in one app</h2>
+    <p class="sub" data-t="feat_sub">Your data stays on your own devices. Nothing is sent anywhere unless you choose to: a WhatsApp message to a customer, a shared invoice, a backup, ZATCA reporting or an update check on Windows.</p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="phone_h">See it on the phone</h2>
+    <p class="sub" data-t="phone_sub">A demo laundry in English or Arabic. The same app runs on tablets and on Windows with a wider layout. Click a picture to enlarge it.</p>
+    <div class="tabs" data-for="mobile"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2 data-t="start_h">Ready in a minute</h2>
+    <ol class="steps">
+      <li data-t="start_1">Install from Google Play, or run the Windows installer (no admin rights needed).</li>
+      <li data-t="start_2">Enter the shop's name and yours, or choose <b>several staff</b>.</li>
+      <li data-t="start_3">Keep the <b>sample price list</b> on to start with garments, household items, washing by the kilo and extras already priced.</li>
+      <li data-t="start_4">Take your first order. On the other devices, choose <b>Connect to the shop server</b> and scan the code on the PC.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free to use, including for a working shop.</p>
+    <div class="dl">
+      <a href="https://play.google.com/store/apps/details?id=com.quantumbilling.laundry"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">For Android phones and tablets. Updates come through the Play Store.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/laundry/releases/latest/download/quantum-laundry-setup.exe"><b data-t="dl_setup">Windows installer</b><span data-t="dl_setup_d">Installs for the current user. Upgrades keep your data, and the app offers new versions itself.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/laundry/releases/latest/download/quantum-laundry-windows.zip"><b data-t="dl_zip">Windows, no install</b><span data-t="dl_zip_d">Unzip and run laundry_manager.exe.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/laundry/releases"><b data-t="dl_all">All versions</b><span data-t="dl_all_d">Earlier releases and what changed in each one.</span></a>
+    </div>
+    <p class="note" data-t="dl_note">Need branches, accounting and more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions and answers</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Opening more branches? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Laundry is made for one shop. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit Quantum Billing</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">Branches<small>Several shops in one system</small></li>
+      <li data-t="qb_2">Full accounting<small>Accounts, journals and financial statements</small></li>
+      <li data-t="qb_3">More users<small>Each employee with their own login and rights</small></li>
+      <li data-t="qb_4">More reports<small>For managers, accountants and owners</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1">Quantum Laundry, by Quantum Billing, LLC.</span><br><span data-t="foot2">Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.</span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="https://github.com/Quantum-Billing-Company/laundry" data-t="btn_src">Source code</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const T = {
+  brand: ['Quantum Laundry', 'كوانتم للمغاسل'],
+  nav_features: ['Features', 'المزايا'], nav_screens: ['Screens', 'الشاشات'], nav_download: ['Download', 'التحميل'], nav_faq: ['FAQ', 'أسئلة شائعة'], nav_qb: ['Quantum Billing', 'كوانتم بيلنج'],
+  pill: ['Free · Android and Windows · Arabic and English', 'مجاني · أندرويد وويندوز · عربي وإنجليزي'],
+  h1: ['Run your laundry from the counter to the door, even offline', 'أدِر مغسلتك من الكاونتر حتى باب العميل، حتى بدون إنترنت'],
+  lead: ['Take orders by ticket, price each garment by service, print the receipt and garment tags, follow every order from received to delivered, and send drivers for pickups and deliveries. One shop PC can serve the tills, tablets and drivers\' phones on the shop\'s Wi-Fi.',
+         'استلم الطلبات بأرقام تذاكر، وسعّر كل قطعة حسب الخدمة، واطبع الإيصال وبطاقات القطع، وتابع كل طلب من الاستلام حتى التسليم، وأرسل السائقين للاستلام والتوصيل. ويمكن لكمبيوتر المغسلة أن يخدم الكاشيرات والأجهزة اللوحية وجوالات السائقين على شبكة الواي فاي.'],
+  btn_play: ['Get it on Google Play', 'حمّله من Google Play'], btn_win: ['Download for Windows', 'تحميل لويندوز'], btn_src: ['Source code', 'الشيفرة المصدرية'],
+  fact1: ['Works with no internet', 'يعمل بدون إنترنت'], fact2: ['Thermal receipts and tags', 'إيصالات حرارية وبطاقات للقطع'], fact3: ['ZATCA Phase 1 and 2', 'زاتكا المرحلة الأولى والثانية'],
+  feat_h: ['Everything a laundry or dry cleaner needs, in one app', 'كل ما تحتاجه المغسلة أو محل الدراي كلين في تطبيق واحد'],
+  feat_sub: ['Your data stays on your own devices. Nothing is sent anywhere unless you choose to: a WhatsApp message to a customer, a shared invoice, a backup, ZATCA reporting or an update check on Windows.',
+             'بياناتك تبقى على أجهزتك. لا يُرسل شيء إلا عندما تختار أنت: رسالة واتساب للعميل، أو فاتورة تشاركها، أو نسخة احتياطية، أو الربط مع زاتكا، أو البحث عن تحديث في ويندوز.'],
+  phone_h: ['See it on the phone', 'شاهده على الجوال'],
+  phone_sub: ['A demo laundry in English or Arabic. The same app runs on tablets and on Windows with a wider layout. Click a picture to enlarge it.',
+              'مغسلة تجريبية بالعربية أو الإنجليزية. التطبيق نفسه يعمل على الأجهزة اللوحية وويندوز بتصميم أعرض. اضغط على أي صورة لتكبيرها.'],
+  start_h: ['Ready in a minute', 'جاهز خلال دقيقة'],
+  start_1: ['Install from Google Play, or run the Windows installer (no admin rights needed).', 'ثبّته من Google Play، أو شغّل مثبّت ويندوز (لا يحتاج صلاحيات المسؤول).'],
+  start_2: ['Enter the shop\'s name and yours, or choose <b>several staff</b>.', 'اكتب اسم المغسلة واسمك، أو اختر <b>عدة موظفين</b>.'],
+  start_3: ['Keep the <b>sample price list</b> on to start with garments, household items, washing by the kilo and extras already priced.', 'أبقِ <b>قائمة الأسعار التجريبية</b> مفعّلة لتبدأ بالملابس والمفروشات والغسيل بالكيلو والإضافات مسعّرة.'],
+  start_4: ['Take your first order. On the other devices, choose <b>Connect to the shop server</b> and scan the code on the PC.', 'استلم أول طلب. وعلى الأجهزة الأخرى اختر <b>الاتصال بخادم المغسلة</b> وامسح الرمز الظاهر على الكمبيوتر.'],
+  dl_h: ['Download', 'التحميل'], dl_sub: ['Free to use, including for a working shop.', 'مجاني للاستخدام، حتى في مغسلة تعمل فعلاً.'],
+  dl_play: ['Google Play', 'Google Play'], dl_play_d: ['For Android phones and tablets. Updates come through the Play Store.', 'لجوالات وأجهزة أندرويد اللوحية. تصل التحديثات عبر المتجر.'],
+  dl_setup: ['Windows installer', 'مثبّت ويندوز'], dl_setup_d: ['Installs for the current user. Upgrades keep your data, and the app offers new versions itself.', 'يُثبَّت للمستخدم الحالي. التحديثات تحافظ على بياناتك، والتطبيق يعرض الإصدارات الجديدة بنفسه.'],
+  dl_zip: ['Windows, no install', 'ويندوز بدون تثبيت'], dl_zip_d: ['Unzip and run laundry_manager.exe.', 'فك الضغط وشغّل laundry_manager.exe.'],
+  dl_all: ['All versions', 'كل الإصدارات'], dl_all_d: ['Earlier releases and what changed in each one.', 'الإصدارات السابقة وما تغيّر في كل منها.'],
+  dl_note: ['Need branches, accounting and more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.',
+            'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a> من نفس الفريق.'],
+  faq_h: ['Questions and answers', 'أسئلة وأجوبة'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Opening more branches? Try Quantum Billing', 'تفتح فروعاً أكثر؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Laundry is made for one shop. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.',
+           'كوانتم للمغاسل مصمم لمغسلة واحدة. عندما تحتاج فروعاً ومحاسبة كاملة ومستخدمين وتقارير أكثر، فإن كوانتم بيلنج هو النظام المتكامل من الفريق نفسه.'],
+  qb_btn: ['Visit Quantum Billing', 'زر موقع كوانتم بيلنج'],
+  qb_1: ['Branches<small>Several shops in one system</small>', 'الفروع<small>عدة محلات في نظام واحد</small>'],
+  qb_2: ['Full accounting<small>Accounts, journals and financial statements</small>', 'محاسبة كاملة<small>حسابات وقيود وقوائم مالية</small>'],
+  qb_3: ['More users<small>Each employee with their own login and rights</small>', 'مستخدمون أكثر<small>لكل موظف دخوله وصلاحياته</small>'],
+  qb_4: ['More reports<small>For managers, accountants and owners</small>', 'تقارير أكثر<small>للمديرين والمحاسبين والملاك</small>'],
+  foot1: ['Quantum Laundry, by Quantum Billing, LLC.', 'كوانتم للمغاسل، من Quantum Billing, LLC.'],
+  foot2: ['Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.',
+          'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>.'],
+  foot_privacy: ['Privacy policy', 'سياسة الخصوصية'], lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+};
+const FEATURES = [
+  ['#0077B6', 'Orders by ticket', 'Every order gets a ticket number and barcode, and moves from received to washing, ready, out for delivery and delivered. Late and express orders come first.',
+              'طلبات بأرقام تذاكر', 'لكل طلب رقم تذكرة وباركود، وينتقل من الاستلام إلى الغسيل ثم الجاهز ثم خرج للتوصيل ثم التسليم. الطلبات المتأخرة والمستعجلة تظهر أولاً.'],
+  ['#00B4D8', 'Price list by service', 'Each garment has its own price for wash and iron, dry cleaning, ironing only and washing only, plus washing by the kilo, extras and household items.',
+              'قائمة أسعار حسب الخدمة', 'لكل قطعة سعرها للغسيل والكي، والتنظيف الجاف، والكي فقط، والغسيل فقط، مع الغسيل بالكيلو والإضافات والمفروشات.'],
+  ['#F57C00', 'Express and ready times', 'The ready time is set from your usual hours, express orders get their surcharge and a shorter time, and customers see the promised time on the receipt.',
+              'المستعجل ومواعيد التسليم', 'يُحدَّد موعد الجاهزية من ساعات العمل المعتادة، وللطلب المستعجل رسومه وموعد أقرب، ويرى العميل الموعد على الإيصال.'],
+  ['#5E35B1', 'POS receipts and garment tags', '80 mm or 58 mm thermal receipts with the ticket\'s barcode, a tag for every piece, A4 invoices, and direct printing to a network receipt printer with the cash drawer.',
+              'إيصالات نقطة البيع وبطاقات القطع', 'إيصالات حرارية 80 مم أو 58 مم بباركود التذكرة، وبطاقة لكل قطعة، وفواتير A4، وطباعة مباشرة على طابعة إيصالات شبكية مع درج النقود.'],
+  ['#2E7D32', 'Racks and collection', 'Give a ready order its rack, scan the ticket at the counter to find it, take what is still due and mark it delivered in one step.',
+              'الرفوف والتسليم', 'حدّد رف الطلب الجاهز، وامسح التذكرة عند الكاونتر للعثور عليه، واستلم المبلغ المتبقي وسلّمه بخطوة واحدة.'],
+  ['#EF6C00', 'Pickup and delivery', 'Book pickups and deliveries by driver and time, open the address on the map, take the order from a pickup, and add the delivery charge.',
+              'الاستلام والتوصيل', 'احجز مواعيد الاستلام والتوصيل حسب السائق والوقت، وافتح العنوان على الخريطة، وسجّل الطلب من موعد الاستلام، وأضف رسوم التوصيل.'],
+  ['#25A85A', 'WhatsApp messages', 'Tell customers their order was received or is ready, with the ticket, pieces, rack and amount due, in your own words.',
+              'رسائل واتساب', 'أبلغ العملاء باستلام الطلب أو جاهزيته مع رقم التذكرة وعدد القطع والرف والمبلغ المستحق، بالصيغة التي تختارها.'],
+  ['#0288D1', 'Customers and prepaid credit', 'Find customers by phone, keep their preferences and discount, top up prepaid credit with a bonus, and pay orders from it.',
+              'العملاء والرصيد المسبق', 'ابحث عن العميل برقم الجوال، واحفظ تفضيلاته وخصمه، واشحن رصيده المسبق مع مكافأة، وادفع الطلبات منه.'],
+  ['#023E8A', 'Shop server for several devices', 'One Windows PC shares the shop\'s database with the tills, tablets and drivers\' phones on the local network. Devices pair by scanning a code.',
+              'خادم المغسلة لعدة أجهزة', 'كمبيوتر ويندوز واحد يشارك قاعدة بيانات المغسلة مع الكاشيرات والأجهزة اللوحية وجوالات السائقين على الشبكة المحلية. تُقرن الأجهزة بمسح رمز.'],
+  ['#455A64', 'Staff and roles', 'Managers, cashiers, washers, pressers and drivers, each with their hours, salary and commission, and the orders each one took.',
+              'الموظفون والأدوار', 'مديرون وكاشيرات وعمال غسيل وكي وسائقون، لكل منهم ساعات عمله وراتبه وعمولته والطلبات التي استلمها.'],
+  ['#1565C0', 'ZATCA e-invoicing', 'Tax invoices with the QR code, Phase 2 (Fatoora) signing and reporting, and a credit note when a signed invoice is voided.',
+              'الفوترة الإلكترونية (زاتكا)', 'فواتير ضريبية برمز QR، والمرحلة الثانية (فاتورة) بالتوقيع والإرسال، وإشعار دائن عند إلغاء فاتورة موقّعة.'],
+  ['#C62828', 'Reports', 'Orders, services, garments, deliveries, staff, customers, sales, tax, expenses, purchases, balances and supplies, with PDF export.',
+              'التقارير', 'الطلبات والخدمات والقطع والتوصيل والموظفون والعملاء والمبيعات والضريبة والمصروفات والمشتريات والأرصدة والمستلزمات، مع التصدير إلى PDF.'],
+  ['#6D4C41', 'Supplies, purchases and expenses', 'Detergent, hangers and packaging with stock, purchases from suppliers, and expenses such as rent, electricity and water.',
+              'المستلزمات والمشتريات والمصروفات', 'المنظفات والشماعات والتغليف مع المخزون، والمشتريات من الموردين، والمصروفات مثل الإيجار والكهرباء والماء.'],
+  ['#00838F', 'Backup and restore', 'Save the whole database to one file and restore it on another device.',
+              'النسخ الاحتياطي والاستعادة', 'احفظ قاعدة البيانات كاملة في ملف واحد واستعدها على جهاز آخر.'],
+];
+const FAQ = [
+  ['Is it really free?', 'Yes. You can use Quantum Laundry for free, including to run a working shop. The licence (PolyForm Shield) only forbids selling it or using its code to build a competing product.',
+   'هل هو مجاني فعلاً؟', 'نعم. يمكنك استخدام كوانتم للمغاسل مجاناً، حتى لإدارة مغسلة تعمل فعلاً. الرخصة (PolyForm Shield) تمنع فقط بيعه أو استخدام شيفرته لمنتج منافس.'],
+  ['Where are my orders and customers kept?', 'Only in a database on your own device, or on the shop\'s PC when the other devices connect to it. We never receive them. Make regular backups from Settings.',
+   'أين تُحفظ الطلبات والعملاء؟', 'في قاعدة بيانات على جهازك فقط، أو على كمبيوتر المغسلة عندما تتصل به الأجهزة الأخرى، ولا تصلنا أبداً. خذ نسخة احتياطية بانتظام من الإعدادات.'],
+  ['How do several devices work together?', 'Turn on the shop server on the Windows PC in Settings › Shop server. On each phone or tablet on the same Wi-Fi, choose Connect to the shop server and scan the code shown on the PC. Every device then sees the same orders.',
+   'كيف تعمل عدة أجهزة معاً؟', 'شغّل خادم المغسلة على كمبيوتر ويندوز من الإعدادات › خادم المغسلة. وعلى كل جوال أو جهاز لوحي على نفس الواي فاي اختر الاتصال بخادم المغسلة وامسح الرمز الظاهر على الكمبيوتر، فترى كل الأجهزة الطلبات نفسها.'],
+  ['Which printers does it work with?', 'Any printer the phone or PC can print to, for receipts on 80 mm or 58 mm rolls, garment tags and A4 invoices. A network receipt printer (port 9100) can print directly and open the cash drawer.',
+   'ما الطابعات التي يعمل معها؟', 'أي طابعة يستطيع الجوال أو الكمبيوتر الطباعة عليها، للإيصالات على لفافات 80 مم أو 58 مم وبطاقات القطع وفواتير A4. ويمكن الطباعة مباشرة على طابعة إيصالات شبكية (المنفذ 9100) وفتح درج النقود.'],
+  ['Does it need the internet?', 'No. Everything works offline. The internet is used only when you choose to: sending an invoice to ZATCA, a WhatsApp or email message, or checking for a Windows update. The shop server uses only the shop\'s own network.',
+   'هل يحتاج إلى إنترنت؟', 'لا. كل شيء يعمل دون إنترنت. يُستخدم الإنترنت فقط عندما تختار: إرسال فاتورة إلى زاتكا، أو رسالة واتساب أو بريد، أو البحث عن تحديث في ويندوز. وخادم المغسلة يستخدم شبكة المحل فقط.'],
+  ['Is it ready for ZATCA in Saudi Arabia?', 'Yes. It prints tax invoices with the QR code (Phase 1) and can connect to Fatoora with an OTP to sign and report each invoice (Phase 2), the same way as Quantum POS.',
+   'هل هو جاهز لزاتكا في السعودية؟', 'نعم. يطبع فواتير ضريبية برمز QR (المرحلة الأولى)، ويمكن ربطه بمنصة فاتورة برمز التحقق لتوقيع كل فاتورة وإرسالها (المرحلة الثانية)، كما في كوانتم POS.'],
+];
+const MOBILE = { en: [], ar: [] };
+const SHOTS = [
+  ['home', 'Home: today at a glance', 'الرئيسية: اليوم في لمحة'],
+  ['new_order', 'New order', 'طلب جديد'],
+  ['orders', 'Orders by status', 'الطلبات حسب الحالة'],
+  ['order', 'An order', 'طلب'],
+  ['schedule', 'Pickups and deliveries', 'الاستلام والتوصيل'],
+  ['clients', 'Customers', 'العملاء'],
+  ['price_list', 'Price list', 'قائمة الأسعار'],
+  ['reports', 'Reports', 'التقارير'],
+];
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const shot = (dir, f, c) => el('figure', {},
+  el('a', { href: dir + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs[data-for=mobile] button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('mobile').replaceChildren(...SHOTS.filter(s => AVAIL.includes(l + '-' + s[0]))
+    .map(s => shot('screenshots/', l + '-' + s[0], s[l === 'ar' ? 2 : 1])));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'كوانتم للمغاسل: نقطة بيع مجانية للمغاسل والدراي كلين تعمل بدون إنترنت' : 'Quantum Laundry: free laundry and dry cleaning POS that works offline, in Arabic and English';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0] }), el('h3', { textContent: f[ar ? 3 : 1] }), el('p', { textContent: f[ar ? 4 : 2] }))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-home') ? shot('screenshots/', l + '-home', ar ? 'الرئيسية' : 'Home') : el('img', { src: 'icon.png', alt: '', className: 'hero-shot' }));
+  document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qlm_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: any a.zoom opens here; arrows move within the same gallery.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0, lastFocus = null;
+function render() {
+  const a = items[at]; lbImg.classList.remove('ready');
+  lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = items.length > 1 ? `${at + 1} / ${items.length}` : '';
+  document.getElementById('lb-full').href = a.href;
+  const many = items.length > 1;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = !many;
+  // Load the neighbours early so the arrows feel instant.
+  if (many) [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].href; });
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+function openLb(a) {
+  const group = a.closest('.gallery, .phones') || a.parentElement;
+  items = [...group.querySelectorAll('a.zoom')]; at = items.indexOf(a);
+  lastFocus = document.activeElement; lb.classList.add('open'); document.body.classList.add('locked');
+  render(); document.getElementById('lb-x').focus();
+}
+function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { at = (at + d + items.length) % items.length; render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLb(a); }
+});
+document.getElementById('lb-x').onclick = closeLb;
+// Left/right follow the screen in both languages: "next" is always the right arrow.
+document.getElementById('lb-prev').onclick = () => step(-1);
+document.getElementById('lb-next').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+
+
+const AVAIL = [];
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('qlm_lang'); } catch (e) {}
+  const nav = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  setLang(q === 'ar' || q === 'en' ? q : (saved || nav), false);
+}
+</script>
+</body>
+</html>
