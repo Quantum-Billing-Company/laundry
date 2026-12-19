@@ -139,6 +139,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
                   separatorBuilder: (_, __) => const Divider(height: 1),
                   itemBuilder: (_, i) {
                     final p = _items[i];
+                    // A garment's first offered service is the price on the right; a suit
+                    // that is never washed shows its dry cleaning price, not 0.
+                    final first = p.isGarment && p.offered.isNotEmpty ? p.offered.first : null;
                     return ListTile(
                       onTap: () => _edit(p),
                       leading: CircleAvatar(child: Icon(productIcon(p), size: 20)),
@@ -153,7 +156,10 @@ class _ProductsScreenState extends State<ProductsScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(app.money(p.price), style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Text(app.money(first == null ? p.price : p.priceOf(first)),
+                              style: const TextStyle(fontWeight: FontWeight.bold)),
+                          if (first != null && first != services.first)
+                            Text(serviceName(first), style: TextStyle(color: cs.outline, fontSize: 12)),
                           if (p.trackStock)
                             Text('${tr('stock')}: ${app.number(p.stock)} ${p.unit ?? ''}',
                                 style: TextStyle(color: p.isLow ? Colors.orange.shade800 : cs.outline, fontSize: 12)),
